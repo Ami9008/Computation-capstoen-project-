@@ -1,0 +1,39 @@
+
+{
+  "cloud_provider": "AWS_SIMULATED",
+  "environment": "Production",
+  "storage": [
+    {
+      "name": "student-records",
+      "public_access": false,
+      "encryption_enabled": true,
+      "backup_enabled": true
+    },
+    {
+      "name": "faculty-documents",
+      "public_access": false,
+      "encryption_enabled": true,
+      "backup_enabled": true
+    }
+  ],
+  "users": [
+    {
+      "username": "admin01",
+      "role": "admin",
+      "permissions": ["read", "write"],
+      "shared_account": false
+    },
+    {
+      "username": "faculty01",
+      "role": "faculty",
+      "permissions": ["read"],
+      "shared_account": false
+    },
+    {
+      "username": "student01",
+      "role": "student",
+      "permissions": ["read"],
+      "shared_account": false
+    }
+  ]
+}

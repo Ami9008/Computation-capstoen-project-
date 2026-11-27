@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudGuard | Security Configuration Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>CloudGuard</h2>
+                <span>SECURITY CENTER</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="/" class="nav-item active">▦ Dashboard</a>
+            <a href="#findings" class="nav-item">⚠ Findings</a>
+            <a href="#history" class="nav-item">◷ Scan History</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            Local Scanner Online
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Security Overview</h1>
+                <p>Monitor and analyze your cloud configuration security.</p>
+            </div>
+            <div class="environment-tag">● AWS SIMULATED</div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h2>Cloud Security Dashboard</h2>
+                <p>Identify configuration weaknesses before they become security risks.</p>
+            </div>
+        </section>
+
+        <section class="scan-panel">
+            <div>
+                <h3>Configuration Scanner</h3>
+                <p>Select a sample configuration to perform a security assessment.</p>
+            </div>
+
+            <div class="scan-controls">
+                <select id="configSelect">
+                    <option value="vulnerable">Vulnerable Configuration</option>
+                    <option value="secure">Secure Configuration</option>
+                </select>
+                <button id="scanButton" onclick="runScan()">Run Security Scan →</button>
+            </div>
+            <p id="scanStatus" class="scan-status">Ready to scan.</p>
+        </section>
+
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <span>Total Findings</span>
+                <h2 id="totalFindings">--</h2>
+                <small>Detected security issues</small>
+            </div>
+
+            <div class="metric-card">
+                <span>Risk Score</span>
+                <h2 id="riskScore">--</h2>
+                <small>Out of 100</small>
+            </div>
+
+            <div class="metric-card">
+                <span>Risk Level</span>
+                <h2 id="riskLevel">--</h2>
+                <small>Overall configuration risk</small>
+            </div>
+
+            <div class="metric-card">
+                <span>Critical Issues</span>
+                <h2 id="criticalCount">--</h2>
+                <small>Require immediate attention</small>
+            </div>
+        </section>
+
+        <section class="content-card" id="findings">
+            <div class="section-heading">
+                <div>
+                    <h3>Security Findings</h3>
+                    <p>Issues detected during the latest scan.</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rule ID</th>
+                            <th>Finding</th>
+                            <th>Resource</th>
+                            <th>Severity</th>
+                            <th>Recommendation</th>
+                        </tr>
+                    </thead>
+                    <tbody id="findingsBody">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Run a scan to view security findings.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="content-card" id="history">
+            <div class="section-heading">
+                <div>
+                    <h3>Recent Scan History</h3>
+                    <p>Previously completed security assessments.</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scan ID</th>
+                            <th>Provider</th>
+                            <th>Findings</th>
+                            <th>Risk Score</th>
+                            <th>Risk Level</th>
+                            <th>Scan Time (UTC)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                Loading scan history...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            CloudGuard Security Configuration Checker · Academic Prototype
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
